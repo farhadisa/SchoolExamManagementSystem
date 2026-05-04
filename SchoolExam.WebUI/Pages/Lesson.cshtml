@@ -1,0 +1,230 @@
+﻿@page
+@model SchoolExam.WebUI.Pages.LessonModel
+
+@{
+    ViewData["Title"] = "Dərslər";
+}
+
+<h1 class="mb-4">
+    Dərslər
+</h1>
+
+<!-- API ERROR -->
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @Model.ErrorMessage
+    </div>
+}
+
+<!-- FORM -->
+
+<div class="card shadow-sm border-0 mb-5">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            Dərs Əlavə Et
+        </h4>
+
+        <form method="post">
+
+            <!-- VALIDATION -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="alert alert-danger">
+                </div>
+            }
+
+            <div class="row">
+
+                <!-- LESSON CODE -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Dərs Kodu
+                    </label>
+
+                    <input type="text"
+                           asp-for="CreateLessonDto.LessonCode"
+                           class="form-control" />
+
+                    <span asp-validation-for="CreateLessonDto.LessonCode"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- LESSON NAME -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Dərs Adı
+                    </label>
+
+                    <input type="text"
+                           asp-for="CreateLessonDto.LessonName"
+                           class="form-control" />
+
+                    <span asp-validation-for="CreateLessonDto.LessonName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- CLASS -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label class="form-label">
+                        Sinif
+                    </label>
+
+                    <input type="number" asp-for="CreateLessonDto.Class" class="form-control" />
+
+                    <span asp-validation-for="CreateLessonDto.Class" class="text-danger"></span>
+
+                </div>
+
+                <!-- TEACHER NAME -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label class="form-label">
+                        Müəllim Adı
+                    </label>
+
+                    <input type="text"
+                           asp-for="CreateLessonDto.TeacherFirstName"
+                           class="form-control" />
+
+                    <span asp-validation-for="CreateLessonDto.TeacherFirstName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- TEACHER SURNAME -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label class="form-label">
+                        Müəllim Soyadı
+                    </label>
+
+                    <input type="text"
+                           asp-for="CreateLessonDto.TeacherLastName"
+                           class="form-control" />
+
+                    <span asp-validation-for="CreateLessonDto.TeacherLastName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button class="btn btn-success">
+                Əlavə Et
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            Dərs Siyahısı
+        </h4>
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Kod</th>
+
+                    <th>Dərs</th>
+
+                    <th>Sinif</th>
+
+                    <th>Müəllim</th>
+
+                    <th width="220">
+                        Əməliyyatlar
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.Lessons != null)
+                {
+                    foreach (var item in Model.Lessons)
+                    {
+                        <tr>
+
+                            <td>
+                                @item.LessonCode
+                            </td>
+
+                            <td>
+                                @item.LessonName
+                            </td>
+
+                            <td>
+                                @item.Class
+                            </td>
+
+                            <td>
+                                @item.TeacherFirstName
+                                @item.TeacherLastName
+                            </td>
+
+                            <td>
+
+                                <!-- UPDATE -->
+
+                                <a href="/UpdateLesson?lessonCode=@item.LessonCode"
+                                   class="btn btn-warning btn-sm me-2">
+                                    Yenilə
+                                </a>
+
+                                <!-- DELETE -->
+
+                                <a href="/Lesson?handler=Delete&lessonCode=@item.LessonCode"
+                                   class="btn btn-danger btn-sm">
+                                    Sil
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

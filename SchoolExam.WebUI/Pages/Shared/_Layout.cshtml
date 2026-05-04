@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - SchoolExam
+    </title>
+
+    <script type="importmap"></script>
+
+    <!-- BOOTSTRAP -->
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- SITE CSS -->
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/SchoolExam.WebUI.styles.css"
+          asp-append-version="true" />
+
+    <!-- SELECT2 CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+          rel="stylesheet" />
+
+</head>
+
+<body>
+
+    <div class="d-flex">
+
+        <!-- SIDEBAR -->
+
+        <div class="bg-dark text-white p-4"
+             style="width:250px; min-height:100vh;">
+
+            <h3 class="mb-5">
+                School Exam
+            </h3>
+
+            <ul class="nav flex-column">
+
+                <li class="nav-item mb-3">
+
+                    <a href="/Student"
+                       class="nav-link text-white">
+                        Şagirdlər
+                    </a>
+
+                </li>
+
+                <li class="nav-item mb-3">
+
+                    <a href="/Lesson"
+                       class="nav-link text-white">
+                        Dərslər
+                    </a>
+
+                </li>
+
+                <li class="nav-item mb-3">
+
+                    <a href="/Exam"
+                       class="nav-link text-white">
+                        İmtahan Nəticələri
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- CONTENT -->
+
+        <div class="flex-grow-1 p-4 bg-light"
+             style="min-height:100vh;">
+
+            @RenderBody()
+
+        </div>
+
+    </div>
+
+    <!-- JQUERY -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <!-- BOOTSTRAP -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SELECT2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js">
+    </script>
+
+    <!-- SITE JS -->
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

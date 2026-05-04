@@ -1,0 +1,111 @@
+﻿@page
+@model SchoolExam.WebUI.Pages.UpdateExamModel
+
+@{
+    ViewData["Title"] = "İmtahan Yenilə";
+}
+
+<h1 class="mb-4">
+    İmtahan Yenilə
+</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @Model.ErrorMessage
+    </div>
+}
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+        <form method="post">
+
+            <!-- VALIDATION -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="alert alert-danger">
+                </div>
+            }
+
+            <div class="row">
+
+                <!-- LESSON CODE -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Dərs Kodu
+                    </label>
+
+                    <input asp-for="UpdateExamDto.LessonCode"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <!-- STUDENT ID -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Şagird ID
+                    </label>
+
+                    <input asp-for="UpdateExamDto.StudentId"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <!-- EXAM DATE -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Tarix
+                    </label>
+
+                    <input type="date"
+                           asp-for="UpdateExamDto.ExamDate"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <!-- SCORE -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Qiymət
+                    </label>
+
+                    <input type="number"
+                           asp-for="UpdateExamDto.Score"
+                           class="form-control" />
+
+                    <span asp-validation-for="UpdateExamDto.Score"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button class="btn btn-warning">
+                Yenilə
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

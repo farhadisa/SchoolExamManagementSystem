@@ -1,0 +1,280 @@
+﻿@page
+@model SchoolExam.WebUI.Pages.ExamModel
+
+@{
+    ViewData["Title"] = "İmtahanlar";
+}
+
+<h1 class="mb-4">
+    İmtahan Nəticələri
+</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @Model.ErrorMessage
+    </div>
+}
+
+<!-- FORM -->
+
+<div class="card shadow-sm border-0 mb-5">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            İmtahan Əlavə Et
+        </h4>
+
+        <form method="post">
+
+            <!-- VALIDATION -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="alert alert-danger">
+                </div>
+            }
+
+            <div class="row">
+
+                <!-- LESSON CODE -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Dərs Kodu
+                    </label>
+
+                    <input type="text"
+                           asp-for="CreateExamDto.LessonCode"
+                           class="form-control" />
+
+                    <span asp-validation-for="CreateExamDto.LessonCode"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- STUDENT -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Şagird
+                    </label>
+
+                    <select asp-for="CreateExamDto.StudentId"
+                            class="form-select student-select">
+
+                        <option value="">
+                            Şagird seçin
+                        </option>
+
+                        @if (Model.Students != null)
+                        {
+                            foreach (var item in Model.Students)
+                            {
+                                <option value="@item.StudentId">
+
+                                    @item.StudentId -
+                                    @item.FirstName
+                                    @item.LastName
+
+                                </option>
+                            }
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="CreateExamDto.StudentId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- EXAM DATE -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label class="form-label">
+                        İmtahan Tarixi
+                    </label>
+
+                    <input type="date"
+                           asp-for="CreateExamDto.ExamDate"
+                           class="form-control" />
+
+                    <span asp-validation-for="CreateExamDto.ExamDate"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- SCORE -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label class="form-label">
+                        Qiymət
+                    </label>
+
+                    <input type="number"
+                           asp-for="CreateExamDto.Score"
+                           class="form-control" />
+
+                    <span asp-validation-for="CreateExamDto.Score"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button class="btn btn-success">
+                Əlavə Et
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            İmtahan Siyahısı
+        </h4>
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Dərs</th>
+
+                    <th>Şagird</th>
+
+                    <th>Tarix</th>
+
+                    <th>Qiymət</th>
+
+                    <th>
+                        Əməliyyatlar
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.Exams != null)
+                {
+                    foreach (var item in Model.Exams)
+                    {
+                        <tr>
+
+                            <td>
+                                @item.LessonCode
+                            </td>
+
+                            <td>
+                                @item.StudentId -
+                                @item.StudentFullName
+                            </td>
+
+                            <td>
+                                @item.ExamDate.ToShortDateString()
+                            </td>
+
+                            <td>
+                                @item.Score
+                            </td>
+
+                            <td>
+
+                                <a href="/UpdateExam?lessonCode=@item.LessonCode&studentId=@item.StudentId&examDate=@item.ExamDate.ToString("yyyy-MM-dd")"
+                                   class="btn btn-warning btn-sm me-2">
+
+                                    Yenilə
+
+                                </a>
+
+                                <a href="/Exam?handler=Delete&lessonCode=@item.LessonCode&studentId=@item.StudentId&examDate=@item.ExamDate.ToString("yyyy-MM-dd")"
+                                   class="btn btn-danger btn-sm">
+
+                                    Sil
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</div>
+
+<style>
+
+    .select2-container .select2-selection--single
+    {
+        height: 38px !important;
+        border: 1px solid #ced4da !important;
+        border-radius: 0.375rem !important;
+        padding-top: 4px !important;
+    }
+
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__rendered
+    {
+        line-height: 28px !important;
+    }
+
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow
+    {
+        height: 36px !important;
+    }
+
+</style>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('.student-select').select2({
+
+                placeholder: "Şagird seçin",
+
+                allowClear: true,
+
+                width: '100%'
+
+            });
+
+        });
+
+    </script>
+}

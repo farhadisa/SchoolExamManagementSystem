@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="SchoolExam.BusinessLayer/SchoolExam.BusinessLayer.csproj" Id="ce5b3333-0f88-442b-9995-7c28333f25b1" />
+  <Project Path="SchoolExam.DataAccessLayer/SchoolExam.DataAccessLayer.csproj" Id="ac36c164-be8a-4e8f-b27f-f8ae64116b4d" />
+  <Project Path="SchoolExam.DtoLayer/SchoolExam.DtoLayer.csproj" Id="081d8c5d-c0c4-498a-950b-126f07b45f60" />
+  <Project Path="SchoolExam.EntityLayer/SchoolExam.EntityLayer.csproj" Id="4ca4f349-58e6-435a-a64d-527b7043def4" />
+  <Project Path="SchoolExam.WebUI/SchoolExam.WebUI.csproj" Id="1ada43b8-1e91-430d-a4ab-ae0ea38f3e75" />
+  <Project Path="SchoolExamApi/SchoolExamApi.csproj" />
+</Solution>

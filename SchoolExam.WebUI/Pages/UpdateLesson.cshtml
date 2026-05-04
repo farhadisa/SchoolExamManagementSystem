@@ -1,0 +1,142 @@
+﻿@page
+@model SchoolExam.WebUI.Pages.UpdateLessonModel
+
+@{
+    ViewData["Title"] = "Dərsi Yenilə";
+}
+
+<h1 class="mb-4">
+    Dərsi Yenilə
+</h1>
+
+<!-- ERROR -->
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @Model.ErrorMessage
+    </div>
+}
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+        <form method="post">
+
+            <!-- VALIDATION -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="alert alert-danger">
+                </div>
+            }
+
+            <div class="row">
+
+                <!-- LESSON CODE -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Dərs Kodu
+                    </label>
+
+                    <input type="text"
+                           asp-for="UpdateLessonDto.LessonCode"
+                           class="form-control"
+                           readonly />
+
+                    <span asp-validation-for="UpdateLessonDto.LessonCode"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- LESSON NAME -->
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Dərs Adı
+                    </label>
+
+                    <input type="text"
+                           asp-for="UpdateLessonDto.LessonName"
+                           class="form-control" />
+
+                    <span asp-validation-for="UpdateLessonDto.LessonName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- CLASS -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label class="form-label">
+                        Sinif
+                    </label>
+
+                    <input type="number"
+                           asp-for="UpdateLessonDto.Class"
+                           class="form-control" />
+
+                    <span asp-validation-for="UpdateLessonDto.Class"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- TEACHER NAME -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label class="form-label">
+                        Müəllim Adı
+                    </label>
+
+                    <input type="text"
+                           asp-for="UpdateLessonDto.TeacherFirstName"
+                           class="form-control" />
+
+                    <span asp-validation-for="UpdateLessonDto.TeacherFirstName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- TEACHER LASTNAME -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label class="form-label">
+                        Müəllim Soyadı
+                    </label>
+
+                    <input type="text"
+                           asp-for="UpdateLessonDto.TeacherLastName"
+                           class="form-control" />
+
+                    <span asp-validation-for="UpdateLessonDto.TeacherLastName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button class="btn btn-warning">
+                Yenilə
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

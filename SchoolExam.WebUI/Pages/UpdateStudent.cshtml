@@ -1,0 +1,118 @@
+﻿@page
+@model SchoolExam.WebUI.Pages.UpdateStudentModel
+
+@{
+    ViewData["Title"] = "Şagirdi Yenilə";
+}
+
+<h1 class="mb-4">
+    Şagirdi Yenilə
+</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @Model.ErrorMessage
+    </div>
+}
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+        <form method="post">
+
+            <!-- VALIDATION -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="alert alert-danger">
+                </div>
+            }
+
+            <div class="row">
+
+                <!-- ID -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label class="form-label">
+                        ID
+                    </label>
+
+                    <input asp-for="UpdateStudentDto.StudentId"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <!-- FIRST NAME -->
+
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Ad
+                    </label>
+
+                    <input type="text"
+                           asp-for="UpdateStudentDto.FirstName"
+                           class="form-control" />
+
+                    <span asp-validation-for="UpdateStudentDto.FirstName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- LAST NAME -->
+
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Soyad
+                    </label>
+
+                    <input type="text"
+                           asp-for="UpdateStudentDto.LastName"
+                           class="form-control" />
+
+                    <span asp-validation-for="UpdateStudentDto.LastName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- CLASS -->
+
+                <div class="col-md-2 mb-3">
+
+                    <label class="form-label">
+                        Sinif
+                    </label>
+
+                    <input type="number"
+                           asp-for="UpdateStudentDto.Class"
+                           class="form-control" />
+
+                    <span asp-validation-for="UpdateStudentDto.Class"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button class="btn btn-warning">
+                Yenilə
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

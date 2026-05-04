@@ -1,0 +1,181 @@
+﻿@page
+@model SchoolExam.WebUI.Pages.StudentModel
+
+@{
+    ViewData["Title"] = "Şagirdlər";
+}
+
+<h1 class="mb-4">
+    Şagirdlər
+</h1>
+
+<!-- FORM -->
+
+<div class="card shadow-sm border-0 mb-5">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            Şagird Əlavə Et
+        </h4>
+
+        <form method="post">
+
+            <!-- VALIDATION -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="alert alert-danger">
+                </div>
+            }
+
+            <div class="row">
+
+                <!-- FIRST NAME -->
+
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Ad
+                    </label>
+
+                    <input type="text"
+                           asp-for="CreateStudentDto.FirstName"
+                           class="form-control" />
+
+                    <span asp-validation-for="CreateStudentDto.FirstName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- LAST NAME -->
+
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Soyad
+                    </label>
+
+                    <input type="text"
+                           asp-for="CreateStudentDto.LastName"
+                           class="form-control" />
+
+                    <span asp-validation-for="CreateStudentDto.LastName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- CLASS -->
+
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Sinif
+                    </label>
+
+                    <input type="number"
+                           asp-for="CreateStudentDto.Class"
+                           class="form-control" />
+
+                    <span asp-validation-for="CreateStudentDto.Class"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button class="btn btn-success">
+                Əlavə Et
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            Şagird Siyahısı
+        </h4>
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Ad</th>
+
+                    <th>Soyad</th>
+
+                    <th>Sinif</th>
+
+                    <th width="220">
+                        Əməliyyatlar
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.Students != null)
+                {
+                    foreach (var item in Model.Students)
+                    {
+                        <tr>
+
+                            <td>@item.StudentId</td>
+
+                            <td>@item.FirstName</td>
+
+                            <td>@item.LastName</td>
+
+                            <td>@item.Class</td>
+
+                            <td>
+
+                                <!-- UPDATE -->
+
+                                <a href="/UpdateStudent?id=@item.StudentId"
+                                   class="btn btn-warning btn-sm me-2">
+                                    Yenilə
+                                </a>
+
+                                <!-- DELETE -->
+
+                                <a href="/Student?handler=Delete&id=@item.StudentId"
+                                   class="btn btn-danger btn-sm">
+                                    Sil
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}
